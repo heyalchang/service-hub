@@ -373,10 +373,10 @@ describe("renderHtml", () => {
 
   it("shows the last sweep as a clock time", () => {
     const states: ServiceState[] = [
-      { name: "Hub", port: 9100, up: true, since: now, lastChecked: "2026-01-01T05:41:00.000Z" },
+      { name: "Hub", port: 9100, up: true, since: now, lastChecked: new Date(Date.now() - 85 * 60_000).toISOString() },
     ];
     const html = renderHtml(states, [], null);
-    expect(html).toMatch(/last checked \d{1,2}:\d{2}\s[AP]M &mdash;/);
+    expect(html).toMatch(/last checked \d{1,2}:\d{2}\s[AP]M \(1h 25m ago\) &mdash;/);
   });
 
   it("says not yet checked before the first sweep", () => {

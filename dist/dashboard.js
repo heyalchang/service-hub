@@ -200,7 +200,7 @@ export function renderHtml(states, projects, notes, showAll = false, options = {
         : "";
     const checked = states.find((state) => state.lastChecked)?.lastChecked;
     const lastChecked = checked
-        ? `last checked ${formatClockTime(checked)}`
+        ? `last checked ${formatClockTime(checked)} (${formatDuration(checked)} ago)`
         : "not yet checked";
     const body = states.length === 0 && visibleProjects.length === 0
         ? emptyContent(options)

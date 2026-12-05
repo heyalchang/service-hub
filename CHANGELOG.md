@@ -4,7 +4,7 @@ Why the splits exist is [DESIGN.md](DESIGN.md).
 
 ## 1.4.2 (2026-12-05)
 
-- Dashboard: "last checked" shows the last health sweep as a clock time in the Mac's time zone (`9:41 PM`) instead of a UTC ISO timestamp. Before the first sweep it says "not yet checked" instead of showing the page's render time as if a check had happened.
+- Dashboard: "last checked" shows the last health sweep as a clock time in the Mac's time zone with its age (`9:41 PM (5m ago)`) instead of a UTC ISO timestamp. Before the first sweep it says "not yet checked" instead of showing the page's render time as if a check had happened.
 
 ## 1.4.1 (2026-12-04)
 
