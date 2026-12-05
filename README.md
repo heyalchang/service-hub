@@ -47,6 +47,8 @@ ln -sfn "$(brew --prefix service-hub)/share/service-hub/skills/"* ~/.claude/skil
 
 Symlinking the skills from `$(brew --prefix service-hub)/share/service-hub/skills/` means future `brew upgrade service-hub` runs update them automatically.
 
+Optional: for local `.test` domains (including `http://hub.test`), run `/setup-caddy` in Claude Code or Codex (one-time setup; see [Local domains](#local-domains)).
+
 ### Or install with npm
 
 If you prefer npm (requires Node 22+ and `git` able to read this repository):
