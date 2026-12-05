@@ -40,12 +40,10 @@ You need:
 
 ```bash
 brew install heyalchang/tap/service-hub
-service-hub service install                                                   # start the hub LaunchAgent
-mkdir -p ~/.claude/skills                                                     # or ~/.codex/skills
-ln -sfn "$(brew --prefix service-hub)/share/service-hub/skills/"* ~/.claude/skills/
+service-hub service install    # starts the hub LaunchAgent and links skills into ~/.claude/skills & ~/.codex/skills
 ```
 
-Symlinking the skills from `$(brew --prefix service-hub)/share/service-hub/skills/` means future `brew upgrade service-hub` runs update them automatically.
+`service-hub service install` symlinks the bundled skills (`register-service`, `setup-caddy`) into `~/.claude/skills` and/or `~/.codex/skills` for whichever agent home directories exist (without overwriting any existing custom skills; pass `--no-skills` to skip). Symlinking from `$(brew --prefix service-hub)/share/service-hub/skills/` means future `brew upgrade service-hub` runs update them automatically.
 
 Optional: for local `.test` domains (including `http://hub.test`), run `/setup-caddy` in Claude Code or Codex (one-time setup; see [Local domains](#local-domains)).
 
@@ -164,7 +162,7 @@ the agent leaves fallbacks alone.
 ### The hub
 
 ```bash
-service-hub service install      # generate and start io.github.heyalchang.service-hub
+service-hub service install      # generate and start io.github.heyalchang.service-hub, and link bundled skills (--no-skills to skip)
 service-hub service status
 service-hub service plist        # print the plist without installing it
 service-hub service uninstall    # remove the hub's LaunchAgent; the registry is untouched

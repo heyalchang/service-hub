@@ -16,13 +16,14 @@ import {
 } from "./launchd.js";
 import { startServer } from "./index.js";
 import { register, unregister, type RegisterFields } from "./registry.js";
+import { formatSkillInstallLines, installBundledSkills } from "./skills.js";
 
 const HELP = `service-hub — local service registry dashboard
 
 Usage:
   service-hub serve
   service-hub config show
-  service-hub service install [--replace]|status|uninstall|plist
+  service-hub service install [--replace] [--no-skills]|status|uninstall|plist
   service-hub register --id <id> [--name <name>] [--path <dir>] [--health <route>] [options]
   service-hub register --project --id <id> [--name <name>] [options]
   service-hub unregister --id <id>
@@ -137,19 +138,27 @@ export async function runCli(
   if (command === "service") {
     const action = args.shift();
     const replace = action === "install" && takeFlag(args, "--replace");
+    const noSkills = action === "install" && takeFlag(args, "--no-skills");
     rejectUnknown(args);
     if (args.length > 0) throw new Error(`Unexpected argument: ${args[0]}`);
     const config = resolveServiceHubConfig(process.env, configPath);
     if (action === "install") {
+      const cliPath = fileURLToPath(import.meta.url);
       const { plistPath, unchanged } = await installLaunchAgent(
         config,
-        fileURLToPath(import.meta.url),
+        cliPath,
         replace
       );
       console.log(
         `${unchanged ? "already installed, unchanged:" : "installed and started"} ${config.launchdLabel}`
       );
       console.log(plistPath);
+      if (!noSkills) {
+        const outcome = await installBundledSkills({ cliPath });
+        for (const line of formatSkillInstallLines(outcome)) {
+          console.log(line);
+        }
+      }
       return;
     }
     if (action === "status") {

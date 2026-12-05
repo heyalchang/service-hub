@@ -2,6 +2,10 @@
 
 Why the splits exist is [DESIGN.md](DESIGN.md).
 
+## 1.4.1 (2026-12-04)
+
+- `service-hub service install` now automatically symlinks the bundled skills (`register-service`, `setup-caddy`) into `~/.claude/skills` and/or `~/.codex/skills` for whichever agent directories already exist, using the stable Homebrew `opt/<formula>/share/<formula>/skills` path so `brew upgrade` keeps them current. Existing custom skills or foreign symlinks are skipped and reported, never overwritten (`--no-skills` to opt out).
+
 ## 1.4.0 (2026-12-04)
 
 - Homebrew distribution via `brew install heyalchang/tap/service-hub`, with bundled `skills/` and `examples/` linked under `$(brew --prefix service-hub)/share/service-hub/`.
