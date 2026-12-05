@@ -1,0 +1,4 @@
+interface:
+  display_name: "Setup Caddy"
+  short_description: "Provision the optional local .test reverse proxy"
+  default_prompt: "Use $setup-caddy to provision the one-time managed Caddy daemon that gives Service Hub entries local .test domains."

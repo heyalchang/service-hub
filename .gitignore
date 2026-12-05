@@ -1,0 +1,9 @@
+node_modules/
+*.tgz
+logs/
+.claude/
+.env
+# Legacy machine-local skill include; the live location is ~/.config/service-hub. Never ship it.
+skills/*/LOCAL.md
+.env.*
+!.env.example

@@ -1,0 +1,24 @@
+{
+  "range": [9100, 9199],
+  "services": {
+    "hub": {
+      "name": "Hub",
+      "port": 9100,
+      "category": "tools",
+      "description": "Service hub"
+    },
+    "app": {
+      "name": "App",
+      "port": 9101,
+      "category": "apps",
+      "description": "An app"
+    }
+  },
+  "projects": {
+    "scratch": {
+      "name": "Scratch",
+      "description": "A project",
+      "url": "http://scratch.test/"
+    }
+  }
+}

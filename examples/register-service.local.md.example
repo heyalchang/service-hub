@@ -1,0 +1,29 @@
+# Local instructions for register-service
+
+Copy to `register-service.local.md` beside your Service Hub config file
+(`dirname "$(service-hub config show | jq -r .configPath)"`), then edit.
+The register-service skill reads it at the start and applies each section at
+its step. Delete what you don't use.
+
+## Machine
+
+- Caddyfile: `~/.config/service-hub/caddy/Caddyfile`
+  (point this at your managed Caddy's actual file if it lives elsewhere)
+
+## Service mode
+
+- Add the service to `~/notes/services.md`: key, port, URL, app path.
+- Post `Registered <key> on port <port>` to the team webhook in `~/.config/notify-url`.
+
+## Project mode
+
+- Add the project to `~/notes/projects.md`: key, path, one-line description.
+
+## Remove
+
+- Remove the entry from `~/notes/services.md` (or `projects.md`).
+- Post `Removed <key>` to the team webhook in `~/.config/notify-url`.
+
+## Extra verification
+
+- [ ] The new entry appears in `~/notes/services.md` (or `projects.md`).

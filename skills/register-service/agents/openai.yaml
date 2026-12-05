@@ -1,0 +1,4 @@
+interface:
+  display_name: "Register Service"
+  short_description: "Register or remove local services and projects safely"
+  default_prompt: "Use $register-service to register a local service or project, preserve registry conventions, and verify the result."
