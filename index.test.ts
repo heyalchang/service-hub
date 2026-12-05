@@ -371,6 +371,23 @@ describe("renderHtml", () => {
     expect(html).toContain("no services in registry");
   });
 
+  it("shows the last sweep as a clock time", () => {
+    const states: ServiceState[] = [
+      { name: "Hub", port: 9100, up: true, since: now, lastChecked: "2026-01-01T05:41:00.000Z" },
+    ];
+    const html = renderHtml(states, [], null);
+    expect(html).toMatch(/last checked \d{1,2}:\d{2}\s[AP]M &mdash;/);
+  });
+
+  it("says not yet checked before the first sweep", () => {
+    const states: ServiceState[] = [
+      { name: "Hub", port: 9100, up: false, pending: true, since: "", lastChecked: "" },
+    ];
+    const html = renderHtml(states, [], null);
+    expect(html).toContain("not yet checked");
+    expect(html).not.toContain("last checked");
+  });
+
   it("escapes HTML in service names and hrefs", () => {
     const states: ServiceState[] = [
       {

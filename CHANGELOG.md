@@ -2,6 +2,10 @@
 
 Why the splits exist is [DESIGN.md](DESIGN.md).
 
+## 1.4.2 (2026-12-05)
+
+- Dashboard: "last checked" shows the last health sweep as a clock time in the Mac's time zone (`9:41 PM`) instead of a UTC ISO timestamp. Before the first sweep it says "not yet checked" instead of showing the page's render time as if a check had happened.
+
 ## 1.4.1 (2026-12-04)
 
 - `service-hub service install` now automatically symlinks the bundled skills (`register-service`, `setup-caddy`) into `~/.claude/skills` and/or `~/.codex/skills` for whichever agent directories already exist, using the stable Homebrew `opt/<formula>/share/<formula>/skills` path so `brew upgrade` keeps them current. Existing custom skills or foreign symlinks are skipped and reported, never overwritten (`--no-skills` to opt out).

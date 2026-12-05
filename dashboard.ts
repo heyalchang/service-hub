@@ -46,6 +46,14 @@ export function escHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+// "9:41 PM" in the Mac's own time zone; the hub runs on the machine it reports on.
+export function formatClockTime(iso: string): string {
+  return new Date(iso).toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
 function formatDuration(since: string): string {
   const milliseconds = Date.now() - new Date(since).getTime();
   const seconds = Math.floor(milliseconds / 1000);
@@ -228,7 +236,9 @@ export function renderHtml(
   </section>`
     : "";
   const checked = states.find((state) => state.lastChecked)?.lastChecked;
-  const lastChecked = checked ?? new Date().toISOString();
+  const lastChecked = checked
+    ? `last checked ${formatClockTime(checked)}`
+    : "not yet checked";
   const body =
     states.length === 0 && visibleProjects.length === 0
       ? emptyContent(options)
@@ -419,7 +429,7 @@ export function renderHtml(
 <body>
   <header>
     <h1>// service hub</h1>
-    <div class="meta">last checked ${escHtml(lastChecked)} &mdash; <a href="/api/status">api/status</a> &middot; <a href="/api/selftest">api/selftest</a>${showAll ? ` &middot; <a href="/">default</a>` : ` &middot; <a href="/?show=all">show all</a>`}</div>
+    <div class="meta">${escHtml(lastChecked)} &mdash; <a href="/api/status">api/status</a> &middot; <a href="/api/selftest">api/selftest</a>${showAll ? ` &middot; <a href="/">default</a>` : ` &middot; <a href="/?show=all">show all</a>`}</div>
   </header>
 
   <main>

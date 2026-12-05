@@ -10,5 +10,6 @@ export interface RenderOptions {
 }
 export declare function dashboardStates(registryServices: Service[], stateMap?: Map<string, ServiceState>): ServiceState[];
 export declare function escHtml(value: string): string;
+export declare function formatClockTime(iso: string): string;
 export declare function servicePortalUrl(service: Pick<ServiceState, "port" | "url">): string;
 export declare function renderHtml(states: ServiceState[], projects: Project[], notes: string | null, showAll?: boolean, options?: RenderOptions, notesHeading?: string): string;

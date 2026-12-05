@@ -1,6 +1,6 @@
 {
   "name": "@heyalchang/service-hub",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "A standard way for a coding agent to install always-on personal apps on a Mac, with a local registry and health dashboard",
   "license": "MIT",
   "author": {
